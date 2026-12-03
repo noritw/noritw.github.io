@@ -796,6 +796,13 @@ function setupGreeter() {
       if (!best || area > best.area) best = { zoneId, area };
     }
     if (best) {
+      // 可選：dropzones[zoneId].dialogues = Step[][]，有一定機率改播兩人對話
+      const dz = lines && lines.dropzones && lines.dropzones[best.zoneId];
+      const chance = Number.isFinite(dz?.dialogueChance) ? dz.dialogueChance : 0.35;
+      if (dz && Array.isArray(dz.dialogues) && dz.dialogues.length && Math.random() < chance) {
+        const steps = normalizeDialogueSteps(pickRandom(dz.dialogues));
+        if (steps.length && (await playDialogue(steps))) return;
+      }
       const r = dropzoneReply(best.zoneId, dragChar);
       if (r) {
         const anchorBtn = getBtnByChar(r.speaker) || dragBtn;

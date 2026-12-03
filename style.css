@@ -1369,3 +1369,19 @@ footer {
     transition: none;
   }
 }
+/* WORKSHOP（近期活動） */
+.hero-news{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid rgba(255,138,61,.45);box-shadow:0 8px 22px rgba(10,20,30,.1);color:var(--text);font-size:14px;text-decoration:none;backdrop-filter:blur(6px)}
+.hero-news:hover{background:#fff;text-decoration:none}
+.hero-news .new{background:var(--hot);color:#fff;font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px}
+.ws-card{position:relative;display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch}
+.ws-card .ws-img{position:relative;min-height:260px}
+.ws-card .ws-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ws-card .card-inner{padding:26px 26px;align-content:center;gap:12px}
+.ws-card h3{margin:0;font-size:24px;line-height:1.35}
+.ws-card .tag{color:var(--hot);font-weight:700;font-size:13px;letter-spacing:.5px}
+.ws-card .lead{margin:0;font-size:16px}
+.ws-meta{margin:0;padding:0;list-style:none;color:var(--muted);font-size:14px;display:grid;gap:4px}
+.ws-by{font-size:13px;color:var(--muted)}
+.ws-cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip.hot{border-color:rgba(255,138,61,.5);color:#c85d17;background:rgba(255,138,61,.1)}
+@media(max-width:760px){.ws-card{grid-template-columns:1fr}.ws-card .ws-img{aspect-ratio:16/9;min-height:0}}
